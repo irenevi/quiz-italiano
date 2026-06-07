@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)file:///Users/irenevigo/Downloads/index.html -->
+<html lang="it"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Italiano 🇮🇹 dall'A1 all'A2</title>
+<link href="./Quiz Italiano 🇮🇹 dall&#39;A1 all&#39;A2_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FDF8F2;
+    --surface: #FFFFFF;
+    --accent: #2D5016;
+    --accent-light: #EAF3DE;
+    --accent-mid: #4A7C24;
+    --text: #1A1A1A;
+    --text-muted: #6B6B5F;
+    --border: #E2DDD5;
+    --wrong: #7A1F1F;
+    --wrong-bg: #FDF0F0;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .flag { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+  .header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .header p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+  }
+
+  .progress-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-label {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .progress-bar {
+    height: 5px;
+    background: var(--border);
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .q-num {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .q-text {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+
+  .note {
+    display: inline-block;
+    font-size: 12px;
+    background: #FEF9EC;
+    color: #7A5A00;
+    border: 1px solid #F0D97A;
+    border-radius: 6px;
+    padding: 4px 10px;
+    margin-bottom: 1rem;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text);
+    background: transparent;
+    text-align: left;
+    line-height: 1.45;
+    transition: background 0.12s, border-color 0.12s;
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .opt:hover:not(:disabled) { background: var(--bg); border-color: #C5C0B8; }
+  .opt.selected { background: #EEF4FF; border-color: #4A6FA5; }
+  .opt.correct { background: var(--accent-light); border-color: var(--accent-mid); color: var(--accent); }
+  .opt.wrong { background: var(--wrong-bg); border-color: #D08080; color: var(--wrong); }
+  .opt:disabled { cursor: default; }
+
+  .opt-label {
+    font-weight: 500;
+    min-width: 20px;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .feedback {
+    margin-top: 1rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .feedback.ok { background: var(--accent-light); color: var(--accent); border: 1px solid #9DC86A; }
+  .feedback.ko { background: var(--wrong-bg); color: var(--wrong); border: 1px solid #D08080; }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 1rem;
+  }
+
+  .btn {
+    padding: 9px 22px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    transition: background 0.12s;
+  }
+
+  .btn:hover:not(:disabled) { background: var(--border); }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) { background: var(--accent-mid); border-color: var(--accent-mid); }
+
+  .score-card {
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .score-big {
+    font-family: 'Fraunces', serif;
+    font-size: 5rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .score-pct {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  .score-msg {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text);
+    margin: 1.25rem 0 2rem;
+  }
+
+  .tick { display: inline-block; margin-right: 4px; }
+
+  @media (max-width: 480px) {
+    .header h1 { font-size: 1.5rem; }
+    .q-text { font-size: 1rem; }
+    .card { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="flag">🇮🇹</div>
+    <h1>Quiz dall'A1 all'A2</h1>
+    <p>70 preguntas · Gramática y vocabulario</p>
+  </div>
+  <div id="app">
+    <div class="progress-wrap">
+      <span class="progress-label">Pregunta 1 de 70</span>
+      <span class="progress-label">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    <div class="card">
+      <div class="q-num">Pregunta 1</div>
+      
+      <div class="q-text">Come si dice "Quién es ese chico"?</div>
+      <div class="options"><button class="opt" onclick="choose(0)"><span class="opt-label">a)</span><span>Chi è quel ragazzo?</span></button><button class="opt" onclick="choose(1)"><span class="opt-label">b)</span><span>Chi è quello ragazzo?</span></button><button class="opt" onclick="choose(2)"><span class="opt-label">c)</span><span>Chi sono quel ragazzo?</span></button><button class="opt" onclick="choose(3)"><span class="opt-label">d)</span><span>Chi è quel bambino?</span></button></div>
+      
+    </div>
+    <div class="nav">
+      <button class="btn" onclick="prev()" disabled="">← Anterior</button>
+      <button class="btn btn-primary" onclick="check()" disabled="">Comprobar</button>
+      <button class="btn" disabled="">Siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {q:'Come si dice "Quién es ese chico"?',opts:['Chi è quel ragazzo?','Chi è quello ragazzo?','Chi sono quel ragazzo?','Chi è quel bambino?'],ans:0},
+  {q:'Qual è l\'articolo determinativo plurale? "___ zaini sono neri"',opts:['I','Gli','Le','Lo'],ans:1},
+  {q:'Qual è il plurale di "La giacca"?',opts:['Le giacche','Le giacce','Gli giacchi','I giacche'],ans:0},
+  {q:'Completa: "Io e Paolo ___ italiani."',opts:['sono','siamo','siete','sei'],ans:1},
+  {q:'Come si chiede l\'età?',opts:['Quanti anni sei?','Quanti anni hai?','Che anni hai?','Quanti anni ha?'],ans:1},
+  {q:'Come si dice "Tenemos una hermana mayor"?',opts:['Abbiamo una sorella più grande','Avete una sorella più grande','Ha una sorella grande','Abbiamo una sorella più maggiore'],ans:0},
+  {q:'Come accetti un invito con entusiasmo?',opts:['Non posso!','Volentieri!','Mi dispiace!','Forse!'],ans:1},
+  {q:'Che ora è? 16:15',opts:['Sono le quattro e un quarto','Le quattro e quarto','Sono le quattro e quarto','Sono le quattro e un cuarto'],ans:2},
+  {q:'Completa: "Domani io ___ (andare) al cinema con i miei amici"',opts:['vado','andrò','andavo','andato'],ans:1},
+  {q:'Qual è il participio passato di "FARE"? Ieri ho ___ la spesa.',opts:['fato','fatto','faro','fatta'],ans:1},
+  {q:'Come si dice "sobrino" y "nieto"?',opts:['Il nipote','I nipote','Il cugino','Il compagno'],ans:0},
+  {q:'Completa: "A che ora ___ (tu - alzarsi) di solito?"',opts:['ti alzi','alzi','si alza','mi alzo'],ans:0},
+  {q:'Completa: "Marco, ___ (venire) a casa mia?"',opts:['vai','vieni','vado','venite'],ans:1},
+  {q:'Completa: "Vado ___ Italia in estate"',opts:['a','in','per','su'],ans:1},
+  {q:'Che colore viene fuori se mischio bianco e nero?',opts:['Grigio','Giallo','Marrone','Rosso'],ans:0},
+  {q:'Se oggi è sabato, ieri è stato:',opts:['Domenico','Mercoledì','Domenica','Venerdì'],ans:3},
+  {q:'Come si scrive il numero "70"?',opts:['Settanta','Settenta','Setanta'],ans:0},
+  {q:'Completa con il passato prossimo: "Ieri loro ___ una pizza"',opts:['sono mangiati','hanno mangiato','abbiamo mangiato','mangiato'],ans:1},
+  {q:'In che stagione nevica?',opts:['Estate','Inverno','Primavera','Autunno'],ans:1},
+  {q:'In che stagione si va in spiaggia?',opts:['In inverno','In verano','In estate','In autunno'],ans:2},
+  {q:'Completa con il presente: "Tu ___ (pulire) la tua camera ogni fine settimana"',opts:['puli','pulisci','pulito','pulisce'],ans:1},
+  {q:'Qual è l\'articolo indeterminativo per "incubo"?',opts:['Un','Uno','Un\'','L\''],ans:0},
+  {q:'Come si dice "Hoy llueve y hace frío"?',opts:['Oggi pioggia e fa freddo','Oggi piove e fa freddo','Oggi piove e fa caldo','Oggi piove e c\'è freddo'],ans:1},
+  {q:'Qual è il plurale di "il dito"?',opts:['le dita','le diti','il diti','i diti'],ans:0},
+  {q:'Qual è la posizione corretta dell\'avverbio di frequenza?',opts:['Non ho mai visitato New York','Mai ho visitato New York','Non ho visitato mai New York','Non ho visitato New York mai'],ans:0},
+  {q:'Qual è la frase corretta con i possessivi?',opts:['Il mio fratello vive a Milano','Mia sorella è più grande di me','Miei cugini sono simpatici','La mia mamma è la migliore'],ans:1},
+  {q:'Come si legge il numero "1873"?',opts:['Milaottocentosettantatré','Milleottocentosettantatre','Milleottocentosettantatré'],ans:2},
+  {q:'Qual è il futuro semplice di "essere" (noi)?',opts:['Sarete','Siamo','Saremo','Saremmo'],ans:2},
+  {q:'Completa: "Vado ___ teatro"',opts:['a','in','dal','al'],ans:3},
+  {q:'Come si traduce "Queremos mucho a nuestros abuelos"?',opts:['Vogliamo molto bene i nostri nonni','Volete molto bene ai vostri nonni','Vogliamo molto bene ai nostri nonni'],ans:2},
+  {q:'Completa con il passato prossimo: "Lei ___ a Roma ieri"',opts:['è stata','ha stata','sarà','è stato'],ans:0},
+  {q:'Qual è il mese dopo "maggio"?',opts:['Giuglio','Aprile','Giugno','Luglio'],ans:2},
+  {q:'Come rifiuti un invito educatamente?',opts:['Non voglio','Purtroppo non posso','Non ho voglia','Forse un\'altra volta'],ans:1},
+  {q:'Di dove sei? (forma corretta)',opts:['Sono dell\'Italia','Sono di Italia','Sono dall\'Italia'],ans:0},
+  {q:'Traduci "Tenemos que llegar en 10 minutos":',opts:['Dobbiamo arrivare in 10 minuti','Dovviamo arrivare tra 10 minuti','Dobbiamo arrivare tra 10 minuti','Abbiamo arrivare tra 10 minuti'],ans:2},
+  {q:'Qual è l\'opzione corretta con il possessivo?',opts:['Il tuo amico è gentile','I tuo amico è gentile','Tuo amico è gentile'],ans:0},
+  {q:'Completa: "Questo è un libro ___ italiano"',opts:['di','da','su','dell\''],ans:0},
+  {q:'Che saluto si usa alle 22:00?',opts:['Buonasera','Buonanotte','Buon pomeriggio'],ans:1},
+  {q:'Come si dice il numero "16"?',opts:['Sedici','Diciasei','Seidici','Diciassette'],ans:0},
+  {q:'Che strumento programmo per alzarmi alla mattina?',opts:['L\'ora','L\'allarme','La sveglia'],ans:2},
+  {q:'Come si dice "desayuno a las 8:00"?',opts:['Faccio colazione alle 8:00.','Colaziono alle 8:00.','Faccio la colazione alle 8:00.','Faro colazione alle 8:00.'],ans:0},
+  {q:'Di che colore è l\'arancia (la frutta)?',opts:['Arancione','Arancia','Aranciona'],ans:0},
+  {q:'Qual è la frase corretta con il passato prossimo? (andare al cinema)',opts:['Lei ha andato al cinema','Lui è andato al cinema','Lui è andata al cinema','Noi siamo andato al cinema'],ans:1},
+  {q:'Qual è la frase corretta sulla posizione del bicchiere? (dos opciones correctas, elige una)',opts:['Il bicchiere è su il tavolino','Il bicchiere è nel tavolino','Il bicchiere è sopra il tavolino','Il bicchiere è sul tavolino'],ans:2,ans2:3},
+  {q:'Che frase indica ripetizione abitudinaria?',opts:['La domenica passeggio al parco','Domenica passeggio al parco'],ans:0},
+  {q:'Come si dice "Hace viento"?',opts:['E\' vento','Fa vento','È ventoso','C\'è vento'],ans:3},
+  {q:'Qual è il plurale di "l\'università"?',opts:['Le universite','Il università','Le università','Non ha plurale, è tutto uguale al singolare'],ans:2},
+  {q:'Come si dice "hermana"?',opts:['Fratella','Sorella'],ans:1},
+  {q:'Come si dice "Las ciudades cambiarán mucho en unos años"?',opts:['Le città cambieranno molto tra qualche anno','La città cambierà molto tra qualche anno','La città cambieranno molto tra qualchi anni','Le citte cambieranno molto tra qualche anno'],ans:0},
+  {q:'Come si traduce "¿Cuál es tu color favorito?"?',opts:['Che è il tuo colore preferito?','Qual è il tuo colore favorito?','Qual è il tuo colore preferito?','Qual è la tua colore preferito?'],ans:2},
+  {q:'Qual è il possessivo corretto per "sus padres" (de ellos)?',opts:['I loro genitori','Gli suoi genitori','I suoi genitori','Gli loro genitori'],ans:0},
+  {q:'Come si dice "ese coche es rojo"?',opts:['Quella auto è rossa','Quella macchina è rossa','Quell\'auto è rossa','Quella macchina è rosa'],ans:2},
+  {q:'Cosa significa "persona solare"?',opts:['Persona sorridente','Persona generosa','Persona triste','Persona gentile'],ans:0},
+  {q:'Scegli la preposizione giusta: "La settimana prossima vado ___ Parigi"',opts:['a','in','da','su'],ans:0},
+  {q:'Cosa significa "volentieri"?',opts:['Con mucho gusto','A veces','Nunca','Quizás'],ans:0},
+  {q:'Qual è il participio passato corretto di "chiedere"?',opts:['Ho chiuso un\'informazione','Ho chieduto un\'informazione','Ho chiesta un\'informazione','Ho chiesto un\'informazione'],ans:3},
+  {q:'Come si dice "Hay mucha niebla"?',opts:['C\'è molta nebbia','Ci sono molta nebbia','C\'è molto nebbia','E\' molta nebbia'],ans:0},
+  {q:'Qual è l\'articolo indeterminativo di "isola"?',opts:['Un\'','Una','Un','La'],ans:0},
+  {q:'Completa: "Loro ___ (uscire) stasera"',opts:['escono','uscite','escano','usciono'],ans:0},
+  {q:'Qual è il futuro di "venire" (él)?',opts:['Verrà','Venirà','Verrò','Verrai'],ans:0},
+  {q:'Qual è la preposizione corretta? "Sono ___ casa"',opts:['a','in','da','su'],ans:0},
+  {q:'Qual è un\'attività del tempo libero che posso fare in giardino?',opts:['Giardineria','Giardino','Giardinaggio','Giardinando'],ans:2},
+  {q:'Quali sono le due azioni corrette? "Domani vado a ___ al nuovo centro commerciale" (dos correctas, elige una)',opts:['a fare la spesa','a fare spese','fare shopping','a fare le spese'],ans:1,ans2:3},
+  {q:'Qual è la frase SBAGLIATA con "piacere"?',opts:['Mi piace molto preparare da mangiare','A me piace molto mangiare i biscotti','A me mi piace molto cucinare','A noi piacciono molto i biscotti'],ans:2},
+  {q:'Qual è la frase corretta con "bisogno"?',opts:['Ho bisogno di aiuto','Ho bisogno aiuto','Bisogna aiuto'],ans:0},
+  {q:'Quali sono le due frasi corrette? "Ragazzi, domani ___ ?" (dos correctas, elige una)',opts:['Ragazzi, domani venite da noi?','Ragazzi, domani venite a casa nostra?','Ragazzi, domani andate da noi?','Ragazzi, domani andate a casa nostra?'],ans:0,ans2:1},
+  {q:'Descrivi l\'aula: c\'è/ci sono — lavagna grande, mappa in alto a destra, molti tavoli e sedie',opts:['C\'è una lavagna grande e una mappa in alto a destra. Ci sono molti tavoli e molte sedie.','Ci sono una lavagna grande e c\'è una mappa in alto a destra. Ci sono molti tavoli e molte sedie.'],ans:0},
+  {q:'Qual è il participio passato di "dire"?',opts:['Ho detto','Ho diciuto','Ho dito','Ho ditto'],ans:0},
+  {q:'Vero o Falso: Tutti i verbi che terminano con -IRE al presente sono irregolari.',opts:['Vero','Falso'],ans:1},
+  {q:'Cosa significa il verbo "cercare"?',opts:['Buscar','Intentar','Encontrar'],ans:0}
+];
+
+const labels = ['a','b','c','d'];
+let cur = 0, answers = new Array(questions.length).fill(null), revealed = new Array(questions.length).fill(false), score = 0, done = false;
+
+function render() {
+  const app = document.getElementById('app');
+  if (done) { renderScore(app); return; }
+  const q = questions[cur];
+  const pct = Math.round((cur / questions.length) * 100);
+  const isMulti = q.ans2 !== undefined;
+
+  const optsHtml = q.opts.map((o, i) => {
+    let cls = 'opt';
+    let suffix = '';
+    if (revealed[cur]) {
+      const isOk = i === q.ans || (isMulti && i === q.ans2);
+      if (isOk) { cls += ' correct'; suffix = ' ✓'; }
+      else if (answers[cur] === i) { cls += ' wrong'; suffix = ' ✗'; }
+    } else if (answers[cur] === i) cls += ' selected';
+    return `<button class="${cls}" onclick="choose(${i})" ${revealed[cur]?'disabled':''}><span class="opt-label">${labels[i]})</span><span>${o}${suffix}</span></button>`;
+  }).join('');
+
+  let feedback = '';
+  if (revealed[cur]) {
+    const ok = answers[cur] === q.ans || (isMulti && answers[cur] === q.ans2);
+    if (ok) feedback = `<div class="feedback ok">✓ Risposta corretta!</div>`;
+    else {
+      const ctext = q.opts[q.ans];
+      const extra = isMulti ? ` / ${labels[q.ans2]}) ${q.opts[q.ans2]}` : '';
+      feedback = `<div class="feedback ko">✗ Incorrecto. Corretta: <strong>${labels[q.ans]}) ${ctext}${extra}</strong></div>`;
+    }
+  }
+
+  const isLast = cur === questions.length - 1;
+
+  app.innerHTML = `
+    <div class="progress-wrap">
+      <span class="progress-label">Pregunta ${cur+1} de ${questions.length}</span>
+      <span class="progress-label">${pct}%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="card">
+      <div class="q-num">Pregunta ${cur+1}</div>
+      ${isMulti ? '<span class="note">Hay dos opciones correctas — elige una de ellas</span>' : ''}
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optsHtml}</div>
+      ${feedback}
+    </div>
+    <div class="nav">
+      <button class="btn" onclick="prev()" ${cur===0?'disabled':''}>← Anterior</button>
+      <button class="btn btn-primary" onclick="check()" ${answers[cur]===null||revealed[cur]?'disabled':''}>Comprobar</button>
+      ${revealed[cur] ? `<button class="btn btn-primary" onclick="next()">${isLast?'Ver resultado →':'Siguiente →'}</button>` : '<button class="btn" disabled>Siguiente →</button>'}
+    </div>
+  `;
+}
+
+function choose(i) { if (!revealed[cur]) { answers[cur]=i; render(); } }
+function check() {
+  if (answers[cur]===null) return;
+  revealed[cur]=true;
+  const q=questions[cur];
+  if (answers[cur]===q.ans||(q.ans2!==undefined&&answers[cur]===q.ans2)) score++;
+  render();
+}
+function next() { if (cur<questions.length-1){cur++;render();}else{done=true;render();} }
+function prev() { if (cur>0){cur--;render();} }
+
+function renderScore(app) {
+  const pct = Math.round((score/questions.length)*100);
+  const msg = pct>=80?'Ottimo lavoro! Continua così.':pct>=60?'Bene! Ancora un po\' di pratica.':'Ripassa e riprova, ce la fai!';
+  app.innerHTML = `
+    <div class="card score-card">
+      <div style="font-size:13px;color:#6B6B5F;letter-spacing:0.06em;text-transform:uppercase">Risultati finali</div>
+      <div class="score-big">${score}<span style="font-size:2rem;color:#6B6B5F">/${questions.length}</span></div>
+      <div class="score-pct">${pct}% de respuestas correctas</div>
+      <div class="score-msg">${msg}</div>
+      <button class="btn btn-primary" onclick="restart()">Riprovare dall'inizio</button>
+    </div>
+  `;
+}
+
+function restart() {
+  cur=0; answers=new Array(questions.length).fill(null); revealed=new Array(questions.length).fill(false); score=0; done=false; render();
+}
+
+render();
+</script>
+
+
+</body></html>
